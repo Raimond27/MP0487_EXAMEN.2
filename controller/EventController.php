@@ -81,7 +81,7 @@ class EventController
 
             $event_id = intval($_POST['event_id']);
 
-            $stmt = $this->conn->prepare("DELETE FROM events WHERE id = ? AND created_by = ?");
+            $stmt = $this->conn->prepare("DELETE FROM events WHERE id = $event_id AND created_by = $user_id");
             if (!$stmt) {
                 throw new Exception("Error al preparar consulta: " . $this->conn->error);
             }
